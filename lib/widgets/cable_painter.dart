@@ -79,7 +79,7 @@ class _CableCustomPainter extends CustomPainter {
     final path = Path();
 
     // Start at bottom of charger (Shifted +100 for control panel space)
-    final startX = 180.0;
+    final startX = 155.0;
     final startY = size.height * 0.62; // Lower down on the charger
 
     // End at car bonnet (left side of car)
@@ -89,7 +89,7 @@ class _CableCustomPainter extends CustomPainter {
     path.moveTo(startX, startY);
 
     // Go down to "floor"
-    final floorY = size.height * 0.7;
+    final floorY = size.height * 0.72;
     path.lineTo(startX, floorY - 20);
     path.quadraticBezierTo(startX, floorY, startX + 20, floorY);
 

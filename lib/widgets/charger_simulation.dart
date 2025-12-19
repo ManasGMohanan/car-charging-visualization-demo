@@ -12,20 +12,6 @@ class ChargerSimulation extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        // Background Gradient (optional, for atmosphere)
-        if (isCharging)
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  center: Alignment.center,
-                  radius: 0.8,
-                  colors: [Colors.green.withOpacity(0.1), Colors.transparent],
-                ),
-              ),
-            ),
-          ),
-
         // Content Wrapper for Scaling
         Positioned.fill(
           child: FittedBox(
@@ -37,6 +23,18 @@ class ChargerSimulation extends StatelessWidget {
               child: Stack(
                 clipBehavior: Clip.none, // Allow content to overflow/not clip
                 children: [
+                  // Background Image
+                  if (isCharging)
+                    Positioned.fill(
+                      child: Transform.translate(
+                        offset: const Offset(20, -90),
+                        child: Image.asset(
+                          'assets/images/charging_green_bg_1.5x.png',
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+
                   // Control Panel (Left)
                   const Positioned(
                     left: 15,
